@@ -72,7 +72,12 @@ def test_rup_pipe(method,
                                    v_series=pa_t,
                                    time_series=tseries)
 
-    if method in ['cha', 'cdm', 'euler']:
+    if method == 'euler':
+        # Tighter Newton tolerance avoids a spurious negative-pressure root at
+        # the t=310s rupture step under SuperLU (e.g. when libklu is absent).
+        sol = fdae_solver(nmdl, [0, T], y0, Opt(step_size=dt, ite_tol=1e-8))
+        assert np.all(sol.Y['p'] > 0)
+    elif method in ['cha', 'cdm']:
         sol = fdae_solver(nmdl, [0, T], y0, Opt(step_size=dt))
     elif method in ['kt1', 'kt2', 'weno3']:
         sol = Rodas(nmdl, np.linspace(0, T, 201), y0)
