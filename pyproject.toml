@@ -32,6 +32,9 @@ classifiers = [
 [project.entry-points."solverz.num_api"]
 SolMF = "SolMuseum.num_api"
 
+[project.entry-points."Solarz.op_lowering"]
+SolMuseum = "SolMuseum.solarz_ops:get_solarz_ops"
+
 [project.urls]
 Homepage = "https://github.com/smallbunnies/SolMuseum"
 Issues = "https://github.com/smallbunnies/SolMuseum/issues"
